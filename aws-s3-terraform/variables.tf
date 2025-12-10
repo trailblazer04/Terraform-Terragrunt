@@ -1,21 +1,21 @@
 variable "aws_region" {
-  description = "AWS region"
+  description = "AWS region to deploy resources"
   type        = string
   default     = "ap-south-1"
 }
 
 variable "logging_bucket_name" {
-  description = "Bucket name for storing S3 access logs"
+  description = "Name for logging bucket (access logs)"
   type        = string
 }
 
 variable "main_bucket_name" {
-  description = "Main bucket name"
+  description = "Name for main S3 bucket"
   type        = string
 }
 
-variable "tags" {
-  description = "Common tags for resources"
+variable "common_tags" {
+  description = "Common tags for AWS resources"
   type        = map(string)
   default = {
     Environment = "dev"

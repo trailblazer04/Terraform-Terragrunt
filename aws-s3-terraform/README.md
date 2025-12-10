@@ -186,3 +186,23 @@ terraform.tfvars
 
 logging_bucket_name = "leo-logging-bucket-demo123"
 main_bucket_name    = "leo-main-bucket-demo123"
+
+Convert it into a reusable Terraform module
+
+Folder Structure
+
+aws-s3-terraform/
+│
+├── main.tf
+├── providers.tf
+├── variables.tf
+├── outputs.tf
+├── terraform.tfvars
+│
+└── modules/
+    └── s3_bucket/
+        ├── main.tf
+        ├── variables.tf
+        └── outputs.tf
+
+
