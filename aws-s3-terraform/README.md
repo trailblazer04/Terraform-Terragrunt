@@ -1,3 +1,5 @@
+Commands:
+
 terraform init -> terraform initialization
 
 terraform init -upgrade -> if any changes are made
@@ -64,7 +66,23 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "main_bucket_encry
   }
 }
 
+Structuring Terraform project properly.
 
+Terraform best practices:
+	•	splitting your code into logical files
+	•	adding variables
+	•	adding outputs
+	•	making code reusable
+	•	keeping main.tf clean and organized
 
+Professional-level Terraform project structure + complete code + explanations.
 
+Terraform Project Structure
 
+aws-s3-terraform/
+│
+├── main.tf
+├── variables.tf
+├── outputs.tf
+├── providers.tf
+└── terraform.tfvars   (optional)

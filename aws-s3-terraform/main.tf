@@ -1,15 +1,13 @@
-provider "aws" {
-  region = "ap-south-1"
-}
 
 # Logging bucket to store S3 access logs
 module "logging_bucket" {
   source  = "terraform-aws-modules/s3-bucket/aws"
   version = "5.9.0"
 
-  bucket = "leo-logging-bucket-demo123"
+  bucket = var.logging_bucket_name
 
   force_destroy = true
+  tags          = var.tags
 }
 
 # Main bucket with versioning, encryption, logging
@@ -17,7 +15,7 @@ module "main_bucket" {
   source  = "terraform-aws-modules/s3-bucket/aws"
   version = "5.9.0"
 
-  bucket = "leo-main-bucket-demo123"
+  bucket = var.main_bucket_name
 
   # Enable Versioning
   versioning = {
@@ -30,10 +28,7 @@ module "main_bucket" {
     target_prefix = "s3-access-logs/"
   }
   
-  tags = {
-    Environment = "dev"
-    Owner       = "Leo"
-  }
+  tags = var.tags
 }
 
 # Enable Encryption
