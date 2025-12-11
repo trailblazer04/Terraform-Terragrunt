@@ -30,3 +30,17 @@ inputs = {
     Owner       = "Leo"
   }
 }
+
+// terraform {
+//   source = "../..//modules/s3-bucket"
+// }
+
+// inputs = {
+//   bucket_name        = "my-terragrunt-bucket-leo"
+//   versioning_enabled = true
+//   logging_bucket     = "my-logging-bucket-leo"  # another bucket for logs
+//   tags = {
+//     Environment = "Dev"
+//     Owner       = "Leo"
+//   }
+// }
